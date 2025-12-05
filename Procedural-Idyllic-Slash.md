@@ -86,3 +86,16 @@ float | Both | 🔎`shape`
 ### Polarize UV
 int(bool) | Both | 🔎`shape/adjustments`
 > This value toggles the usage of polar coordinates for most parts of the shader.
+
+### Polarize Settings
+vec4 | Both | 🔎`shape/adjustments`
+> This value controls the polar distortion. `.xy` control the center position of the polarization. `.z` controls zoom and `.y` controls repetition.
+
+### Polar Rot Deg
+float | Both | 🔎`shape/adjustments`
+> This value controls the rotation of the polar distortion.
+
+### Fisheye UV
+vec2 | Both | 🔎`shape/adjustments`
+> This value controls the application of fisheye distortion to the shader image. The shader can interpolate between `.x` and `.y`.
+
