@@ -30,6 +30,7 @@ See sidebar for an index of all Uniforms belonging to this shader.
 vec2 | Canvas Item | 🔎`shader_parameters`
 > Set this value to the size of the canvas item the shader has been applied to. This allows it to perform certain resizing transformations correctly.
 
+
 ### Progress
 float | Both | 🔎`animation`
 > This value manually controls of the animation state of the shader and any configured drivers. It only works when `derive_progress` is set to `<1>progress`.
@@ -57,5 +58,31 @@ int(enum) | Both | 🔎`animation`
 | 4 | **Ease In Out** | Exponential Ease In and Out |
 
 ### Custom Ease
-sampler2D | Both | 🔎`animation`
-> This value is read and used to interpolate when the `ease_progress` uniform is set to `<1>custom_ease`
+sampler2D( suggested: CurveTexture ) | Both | 🔎`animation`
+> This value is read and used to interpolate the shader animation when the `ease_progress` uniform is set to `<1>custom_ease`.
+
+### Time Scale
+float | Both | 🔎`animation`
+> This value controls the speed at which the shader animates when the `derive_progress` uniform is set to `<0>time`.
+
+### Mesh Wide Mask
+sampler2D( suggested: Black and White Image ) | Both | 🔎`shape`
+> This value masks the image produced by the shader. It is not subject to distortions or adjustments.
+
+### Apply Mwm
+int(enum) | Both | 🔎`shape`
+> This value controls how `mesh_wide_mask` is applied in the shader.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **On Both** | `mesh_wide_mask` influences ALBEDO (image color) and ALPHA (image transparency) |
+| 1 | **On ALPHA** | `mesh_wide_mask` influences ALPHA only. |
+| 2 | **On ALBEDO** | `mesh_wide_mask` influences ALBEDO only. |
+
+### Final Base Pow
+float | Both | 🔎`shape`
+> This value modifies adjustments to the image, specifically `base_mask`, by passing it through a `pow()` function.
+
+### Polarize UV
+int(bool) | Both | 🔎`shape/adjustments`
+> This value toggles the usage of polar coordinates for most parts of the shader.
