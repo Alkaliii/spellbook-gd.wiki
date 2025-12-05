@@ -389,16 +389,20 @@ int(enum) | Both | 🔎shape/followthrough`
 > <sup>See [Driver Table](#driver-table)</sup>
 
 ### Color Gradient
-sampler2D | Both | 🔎
+sampler2D ( suggested: GradientTexture1D ) | Both | 🔎`colorize`
+> This value is used for colour mapping. The texture is sampled with the shader image value and used to assign a colour to that part of the image.
 
 ### Emission Intensity
-float | Both | 🔎
+float | Both | 🔎`colorize`
+> This value is used for making the shader glow. It doesn't really work in 2D (Canvas Item). A value below `1.0` will darken the shader.
 
 ### Chunky Color
-int | Both | 🔎
+int | Both | 🔎`colorize`
+> This value can posterize the colour mapping procedure. The effect is enabled when set greater than zero. A lower value means less colours.
 
 ### Tweak Alpha
-float | Both | 🔎
+float | Both | 🔎`colorize`
+> This value controls alpha cutoff sorta. It's poorly implemented but can help if you want to remove transparent areas / harden the edge of the image.
 
 ### Shift Gradient
 vec2 | Both | 🔎
