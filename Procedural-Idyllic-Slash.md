@@ -23,19 +23,23 @@ This shader was designed to make slash effects. This can be done in two ways.
 Method 1 is a bit simpler can be achieved entirely within Godot but the slash form will be restricted. Method 2 provides you more freedom regarding the shape of the slash and is more conventional for a stylized slash effect.
 
 ## Uniforms
-
-| expected type | uniform name | availability |
-| --- | --- | --- |
-| vec2 | Texture Size | Canvas Item |
-| float | Progress | Both | 
-| int(enum) | Derive Progress | Both |
-| int(enum) | Ease Progress | Both |
-| sampler2D(CurveTexture) | Custom Ease | Both |
-| float | Time Scale | Both |
-| sampler2D(Texture) | Mesh Wide Mask | Both |
-| int(enum) | Apply Mwm | Both |
-| float | Final Base Pow | Both |
-| int(enum) | Polarize UV | Both |
-| vec4 | Polarize Settings | Both |
+See sidebar for an index of all Uniforms belonging to this shader.
 
 ## Uniform Descriptions
+### Texture Size
+vec2 | Canvas Item | 🔎`shader_parameters/texture_size`
+> Set this value to the size of the canvas item the shader has been applied to. This allows it to perform certain resizing transformations correctly.
+
+### Progress
+float | Both | 🔎`animation/progress`
+> This value manually controls of the animation state of the shader and any configured drivers. It only works when `derive_progress` is set to `progress`.
+
+### Derive Progress
+int(enum) | Both | 🔎`animation/derive_progress`
+> This value controls what runs the animation state of the shader.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | Time | Shader animates using `TIME` |
+| 1 | Progress | Shader animates using `progress` uniform |
+| 2 | Lifetime | Shader animates using particle lifetime, `INSTANCE_CUSTOM.y` |
