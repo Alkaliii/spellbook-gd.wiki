@@ -104,3 +104,301 @@ vec2 | Both | 🔎`shape/adjustments`
 ### Fisheye Origin
 vec4 | Both | 🔎`shape/adjustments`
 > This value controls the center of the fisheye distortion when it's being applied to the shader image. The shader can interpolate between `.xy` and `.zw`.
+
+### Fisheye UV Driver
+int(enum) | Both | 🔎`shape/adjustments`
+> This value controls the interpolation of `fisheye_uv` by assigning a driver.
+
+#### Driver Table
+This table is the same across most driver uniforms. When assigned a driver tells the shader to interpolate a value.
+| int | key | description |
+| --- | --- | --- |
+| 0 | **None** | Does not interpolate |
+| 1 | **Time** | Interpolates with `TIME` |
+| 2 | **Progress** | Interpolates with `progress` |
+| 3 | **prg Ease In** | Interpolates with `progress`, Cubic Ease In |
+| 4 | **prg Ease Out** | Interpolates with `progress`, Cubic Ease Out |
+| 5 | **prg Ease In Out** | Interpolates with `progress`, Cubic Ease In Out |
+| 6 | **prg Ease Out In** | Interpolates with `progress`, Cubic Ease Out In |
+| 7-10 | **prg Custom N** | Interpolates using CurveTexture set in `curves` section |
+
+### Fisheye Origin Driver
+int | Both | 🔎`shape/adjustments`
+> This value controls the interpolation of `fisheye_origin` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
+
+### Apply Distortion
+int(bool) | Both | 🔎`shape/distortion`
+> This value toggles the application of texture distortion to the shader image.
+
+### Distort Texture
+sampler2D( suggested: Black and White Image ) | Both | 🔎`shape/distortion`
+> This texture is used to calculate the distortion offset. It will be sampled twice, the red channel is sampled normally and the green channel is sampled with slight transformations.
+
+### Distort Str
+float | Both | 🔎
+
+### Final Distort Str
+float | Both | 🔎
+
+### Scroll Distortion
+vec4 | Both | 🔎
+
+### Scale Distortion
+vec4 | Both | 🔎
+
+### Polarize Distortion
+vec4 | Both | 🔎
+
+### Distort Str Driver
+int | Both | 🔎
+
+### Distort Scroll Driver
+int | Both | 🔎
+
+### Distort Scale Driver
+int | Both | 🔎
+
+### Index Shift Distortion
+bool | Both | 🔎
+
+### Base Preset
+int | Both | 🔎
+
+### Custom Poly Base
+vec2[10] | Both | 🔎
+
+### Custom Poly Base Point Count
+int | Both | 🔎
+
+### Tweak With Custom
+bool | Both | 🔎
+
+### Base Shape Size
+float | Both | 🔎
+
+### Base Rot Deg
+float | Both | 🔎
+
+### Base Position If
+vec4 | Both | 🔎
+
+### Base Scale If
+vec4 | Both | 🔎
+
+### Base Pos Driver
+int | Both | 🔎
+
+### Base Scale Driver
+int | Both | 🔎
+
+### Base Feather
+float | Both | 🔎
+
+### Feather Falloff
+int | Both | 🔎
+
+### Feather Falloff Control
+vec3 | Both | 🔎
+
+### Base Energy
+vec2 | Both | 🔎
+
+### Base Energy Driver
+int | Both | 🔎
+
+### Base Mask
+sampler2D | Both | 🔎
+
+### Base Mask Control
+int | Both | 🔎
+
+### Base Mask Pow
+vec2 | Both | 🔎
+
+### Base Mask Edge
+vec4 | Both | 🔎
+
+### Base Mask Scroll
+vec4 | Both | 🔎
+
+### Base Mask Scale
+vec4 | Both | 🔎
+
+### Bm Pow Driver
+int | Both | 🔎
+
+### Bm Edge Driver
+int | Both | 🔎
+
+### Bm Scroll Driver
+int | Both | 🔎
+
+### Bm Scale Driver
+int | Both | 🔎
+
+### Index Shift Mask
+bool | Both | 🔎
+
+### Bm Auto Grad
+int | Both | 🔎
+
+### Bmag Edge
+vec4 | Both | 🔎
+
+### Bmag Str
+vec2 | Both | 🔎
+
+### Bmag Str Driver
+int | Both | 🔎
+
+### Bmag Edge Driver
+int | Both | 🔎
+
+### Base Scale Anim
+int | Both | 🔎
+
+### Base Scale Anim Driver
+int | Both | 🔎
+
+### Color Gradient
+sampler2D | Both | 🔎
+
+### Emission Intensity
+float | Both | 🔎
+
+### Chunky Color
+int | Both | 🔎
+
+### Tweak Alpha
+float | Both | 🔎
+
+### Shift Gradient
+vec2 | Both | 🔎
+
+### Sample Edge Pow
+vec3 | Both | 🔎
+
+### Shift Gradient Driver
+int | Both | 🔎
+
+### Gradient Bias
+int | Both | 🔎
+
+### Gbias Edge
+vec4 | Both | 🔎
+
+### Gbias Str
+vec2 | Both | 🔎
+
+### Gbias Shift
+vec2 | Both | 🔎
+
+### Gbias Rot
+vec2 | Both | 🔎
+
+### Gb Edge Driver
+int | Both | 🔎
+
+### Gb Str Driver
+int | Both | 🔎
+
+### Gb Shift Driver
+int | Both | 🔎
+
+### Gb Rot Driver
+int | Both | 🔎
+
+### Apply Chroma
+int | Both | 🔎
+
+### Chroma Samples
+int | Both | 🔎
+
+### Chroma Offset
+vec2 | Both | 🔎
+
+### Chroma Arrangement
+int | Both | 🔎
+
+### Chroma Power
+float | Both | 🔎
+
+### Tweak Chroma Weight
+vec4 | Both | 🔎
+
+### Rescale Vertex
+vec2 | Both | 🔎
+
+### Mesh Offset
+vec2 | Both | 🔎
+
+### Final Mesh Offset
+vec2 | Both | 🔎
+
+### Mesh Offset Driver
+int | Both | 🔎
+
+### Index Rand Mesh Rot
+float | Both | 🔎
+
+### Maintain Irm Domain
+bool | Both | 🔎
+
+### Mesh Rotation
+float | Both | 🔎
+
+### Animate Mesh Rotation
+float | Both | 🔎
+
+### Animate Mesh Rot With
+int | Both | 🔎
+
+### Cull Backface
+bool | Both | 🔎
+
+### Fov
+float | Both | 🔎
+
+### Rot Y Deg
+float | Both | 🔎
+
+### Rot X Deg
+float | Both | 🔎
+
+### Inset
+float | Both | 🔎
+
+### Custom A
+sampler2D | Both | 🔎
+
+### Custom B
+sampler2D | Both | 🔎
+
+### Custom C
+sampler2D | Both | 🔎
+
+### Custom D
+sampler2D | Both | 🔎
+
+### Randomness
+int | Both | 🔎
+
+### Randomness Seed
+int | Both | 🔎
+
+### Index Shift Randomness
+int | Both | 🔎
+
+### Disable Mask
+bool | Both | 🔎
+
+### Disable Colorize
+bool | Both | 🔎
+
+### Disable Transparency
+bool | Both | 🔎
+
+### Isolate Base
+int | Both | 🔎
