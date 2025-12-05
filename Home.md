@@ -1,1 +1,1 @@
-Welcome to the spellbook_gd wiki!
+Welcome to the spellbook-gd wiki!
