@@ -102,5 +102,5 @@ vec2 | Both | 🔎`shape/adjustments`
 > This value controls the application of fisheye distortion to the shader image. The shader can interpolate between `.x` and `.y`.
 
 ### Fisheye Origin
-vec4 | Both | 🔎`shape_adjustments`
+vec4 | Both | 🔎`shape/adjustments`
 > This value controls the center of the fisheye distortion when it's being applied to the shader image. The shader can interpolate between `.xy` and `.zw`.
