@@ -27,19 +27,35 @@ See sidebar for an index of all Uniforms belonging to this shader.
 
 ## Uniform Descriptions
 ### Texture Size
-vec2 | Canvas Item | 🔎`shader_parameters/texture_size`
+vec2 | Canvas Item | 🔎`shader_parameters`
 > Set this value to the size of the canvas item the shader has been applied to. This allows it to perform certain resizing transformations correctly.
 
 ### Progress
-float | Both | 🔎`animation/progress`
-> This value manually controls of the animation state of the shader and any configured drivers. It only works when `derive_progress` is set to `progress`.
+float | Both | 🔎`animation`
+> This value manually controls of the animation state of the shader and any configured drivers. It only works when `derive_progress` is set to `<1>progress`.
 
 ### Derive Progress
-int(enum) | Both | 🔎`animation/derive_progress`
+int(enum) | Both | 🔎`animation`
 > This value controls what runs the animation state of the shader.
 
 | int | key | description |
 | --- | --- | --- |
-| 0 | Time | Shader animates using `TIME` |
-| 1 | Progress | Shader animates using `progress` uniform |
-| 2 | Lifetime | Shader animates using particle lifetime, `INSTANCE_CUSTOM.y` |
+| 0 | **Time** | Shader animates using `TIME` |
+| 1 | **Progress** | Shader animates using `progress` uniform |
+| 2 | **Lifetime** | Shader animates using particle lifetime, `INSTANCE_CUSTOM.y` |
+
+### Ease Progress
+int(enum) | Both | 🔎`animation`
+> This value controls the interpolation of the value running the shader animation.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **Custom Ease** | Interpolates using CurveTexture set in `custom_ease` uniform |
+| 1 | **Ease In** | Exponential Ease In |
+| 2 | **Linear** | Linear |
+| 3 | **Ease Out** | Exponential Ease Out |
+| 4 | **Ease In Out** | Exponential Ease In and Out |
+
+### Custom Ease
+sampler2D | Both | 🔎`animation`
+> This value is read and used to interpolate when the `ease_progress` uniform is set to `<1>custom_ease`
