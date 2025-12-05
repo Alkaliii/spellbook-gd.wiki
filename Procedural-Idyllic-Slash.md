@@ -8,9 +8,11 @@
 
 > <sup>fig.1 | Cosmic Slash 3D</sup>
 
-## Usage Summary
-This shader was designed to make slash effects. This can be done in two ways.
-1. Place the shader on a square surface like a quad mesh instance or ColorRect and use polar coordinates.
+## Overview
+This shader can procedurally generate a shape using a combination of SDFs, masking, and distortion. The shader can sweep / dissolve the generated shape across it's UV to generate a slashing effect.
+
+### Usage Summary
+1. Place the shader on a square surface like a quad MeshInstance or ColorRect and use polar coordinates.
 2. Place the shader on a custom surface like the mesh in **fig.2**
 
 > <img width="512" alt="image" src="https://github.com/user-attachments/assets/0fc3b2c2-a503-4cfc-a5a1-fa6128f1e60d" />
@@ -89,7 +91,7 @@ int(bool) | Both | 🔎`shape/adjustments`
 
 ### Polarize Settings
 vec4 | Both | 🔎`shape/adjustments`
-> This value controls the polar distortion. `.xy` control the center position of the polarization. `.z` controls zoom and `.y` controls repetition.
+> This value controls the polar distortion. `.xy` control the center position of the polarization. `.z` controls zoom and `.w` controls repetition.
 
 ### Polar Rot Deg
 float | Both | 🔎`shape/adjustments`
@@ -99,3 +101,6 @@ float | Both | 🔎`shape/adjustments`
 vec2 | Both | 🔎`shape/adjustments`
 > This value controls the application of fisheye distortion to the shader image. The shader can interpolate between `.x` and `.y`.
 
+### Fisheye Origin
+vec4 | Both | 🔎`shape_adjustments`
+> This value controls the center of the fisheye distortion when it's being applied to the shader image. The shader can interpolate between `.xy` and `.zw`.
