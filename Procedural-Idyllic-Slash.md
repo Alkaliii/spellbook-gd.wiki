@@ -1,8 +1,8 @@
 <img width="1280" height="144" alt="repo_header2" src="https://github.com/user-attachments/assets/a74518d8-f7da-4754-b855-7fee6115be65" />
 
 # Procedural Idyllic Slash 
-- ✅ Spatial
-- ✅ Canvas Item
+- [x] Spatial
+- [x] Canvas Item
 
 > ![psi_cosmic](https://github.com/user-attachments/assets/5efa2eee-7705-41c3-99f4-f88ff002e135)
 
@@ -350,21 +350,43 @@ int(enum) | Both | 🔎`shape/base_mask_autograd`
 
 ### Bmag Edge
 vec4 | Both | 🔎`shape/base_mask_autograd`
+> This value controls the edges of the autograd. This lets you "move" it per say. The shader can interpolate between `.xy` and `.zw`.
 
 ### Bmag Str
 vec2 | Both | 🔎`shape/base_mask_autograd`
+> This value controls the strength of the autograd. A lower values means it has less influence on `base_mask`.
 
 ### Bmag Str Driver
-int | Both | 🔎`shape/base_mask_autograd`
+int(enum) | Both | 🔎`shape/base_mask_autograd`
+> This value controls the interpolation of `bmag_str` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Bmag Edge Driver
-int | Both | 🔎`shape/base_mask_autograd`
+int(enum) | Both | 🔎`shape/base_mask_autograd`
+> This value controls the interpolation of `bmag_edge` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Base Scale Anim
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/followthrough`
+> This value tells the shader to automatically scale the shader image. It is convenient way to achieve a follow through / sweeping effect. The effect is dependent on a driver being assigned.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **None** | No scaling animation |
+| 1 | **Xio** | Scale in and out using UV.x |
+| 2 | **Xi** | Scale in UV.x |
+| 3 | **Xo** | Scale out UV.x |
+| 4 | **Yio** | Scale in and out using UV.y |
+| 5 | **Yi** | Scale in UV.y |
+| 6 | **Yo** | Scale out UV.y |
 
 ### Base Scale Anim Driver
-int | Both | 🔎
+int(enum) | Both | 🔎shape/followthrough`
+> This value controls `base_scale_anim` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Color Gradient
 sampler2D | Both | 🔎
