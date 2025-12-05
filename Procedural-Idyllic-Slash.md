@@ -30,8 +30,15 @@ See sidebar for an index of all Uniforms belonging to this shader.
 ## Uniform Descriptions
 ### Texture Size
 vec2 | Canvas Item | 🔎`shader_parameters`
-> Set this value to the size of the canvas item the shader has been applied to. This allows it to perform certain resizing transformations correctly.
+> Set this value to the size of the canvas item the shader has been applied to. This allows it to perform certain vertex transformations correctly.
 
+### Front Cull
+bool | Spatial | 🔎`shader_parameters`
+> This value controls the culling of the front face
+
+### Back Cull
+bool | Spatial | 🔎`shader_parameters`
+> This vale controls the culling of the back face
 
 ### Progress
 float | Both | 🔎`animation`
@@ -430,84 +437,133 @@ vec4 | Both | 🔎`colorize/gradient_bias`
 
 ### Gbias Str
 vec2 | Both | 🔎`colorize/gradient_bias`
+> This value controls the strength of the bias. A lower value reduces the influence. The shader can interpolate between `.x` and `.y`.
 
 ### Gbias Shift
 vec2 | Both | 🔎`colorize/gradient_bias`
+> This value shifts the colour mapping like `shift gradient`. Literally redundant... The shader can interpolate between `.x` and `.y`.
 
 ### Gbias Rot
 vec2 | Both | 🔎`colorize/gradient_bias`
+> This value rotates the gradient bias before it's application. The shader can interpolate between `.x` and `.y`.
 
 ### Gb Edge Driver
-int | Both | 🔎`colorize/gradient_bias`
+int(enum) | Both | 🔎`colorize/gradient_bias`
+> This value controls the interpolation of `gbias_edge` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Gb Str Driver
-int | Both | 🔎`colorize/gradient_bias`
+int(enum) | Both | 🔎`colorize/gradient_bias`
+> This value controls the interpolation of `gbias_str` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Gb Shift Driver
-int | Both | 🔎`colorize/gradient_bias`
+int(enum) | Both | 🔎`colorize/gradient_bias`
+> This value controls the interpolation of `gbias_shift` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Gb Rot Driver
-int | Both | 🔎`colorize/gradient_bias`
+int(enum) | Both | 🔎`colorize/gradient_bias`
+> This value controls the interpolation of `gbias_rot` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Apply Chroma
-int | Both | 🔎
+int(enum) | Both | 🔎`colorize/chromatic_aberration`
+> This value controls the application of a chromatic aberration effect. A `chroma_sample` greater than zero is required for the effect to be applied.
+
+> [!WARNING]
+> This effect can be heavy on performance.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **No** | Disables Chromatic Aberration |
+| 1 | **Linear** | Linear splits, the conventional approach |
+| 2 | **Radial** | Radial splits, the splits grow outwards |
+| 3 | **Twist** | Twisted splits, the splits rotate away |
 
 ### Chroma Samples
-int | Both | 🔎
+int | Both | 🔎`colorize/chromatic_aberration`
+> This value controls the number of sample used to create the chroma effect. (More samples blends smoother but heavier on performance)
 
 ### Chroma Offset
-vec2 | Both | 🔎
+vec2 | Both | 🔎`colorize/chromatic_aberration`
+> This value controls the relative distance between samples in the effect.
 
 ### Chroma Arrangement
-int | Both | 🔎
+int | Both | 🔎`colorize/chromatic_aberration`
+> This value lets you alter the arrangement / colour of samples.
 
 ### Chroma Power
-float | Both | 🔎
+float | Both | 🔎`colorize/chromatic_aberration`
+> This value sorta increases the saturation of the chroma effect.
 
 ### Tweak Chroma Weight
-vec4 | Both | 🔎
+vec4 | Both | 🔎`colorize/chromatic_aberration`
+> This value lets you individually tweak each channel of the chroma effect. It's shoddy at best crodie.
+
+### Billboard
+int(enum) | Spatial | 🔎`vertex`
+
+### Camera Offset
+float | Spatial | 🔎`vertex`
 
 ### Rescale Vertex
-vec2 | Both | 🔎
+vec2 | Canvas Item | 🔎`vertex`
 
 ### Mesh Offset
-vec2 | Both | 🔎
+vec3/vec2 | Both | 🔎
 
 ### Final Mesh Offset
-vec2 | Both | 🔎
+vec3/vec2 | Both | 🔎
 
 ### Mesh Offset Driver
 int | Both | 🔎
 
 ### Index Rand Mesh Rot
-float | Both | 🔎
+vec3/float | Both | 🔎
 
 ### Maintain Irm Domain
 bool | Both | 🔎
 
 ### Mesh Rotation
-float | Both | 🔎
+vec3/float | Both | 🔎
 
 ### Animate Mesh Rotation
-float | Both | 🔎
+vec3/float | Both | 🔎
 
 ### Animate Mesh Rot With
 int | Both | 🔎
 
+### Vertex Displacement Mask
+sampler2D | Spatial | 🔎
+
+### Vertex Displacement Str
+vec3 | Spatial | 🔎
+
+### Final Vertex Displacement Str
+vec3 | Spatial | 🔎
+
+### Vert Disp Driver
+int | Spatial | 🔎
+
 ### Cull Backface
-bool | Both | 🔎
+bool | Canvas Item | 🔎
 
 ### Fov
-float | Both | 🔎
+float | Canvas Item | 🔎
 
 ### Rot Y Deg
-float | Both | 🔎
+float | Canvas Item | 🔎
 
 ### Rot X Deg
-float | Both | 🔎
+float | Canvas Item | 🔎
 
 ### Inset
-float | Both | 🔎
+float | Canvas Item | 🔎
 
 ### Custom A
 sampler2D | Both | 🔎
