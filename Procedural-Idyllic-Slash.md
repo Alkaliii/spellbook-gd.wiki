@@ -9,7 +9,7 @@
 > <sup>fig.1 | Cosmic Slash 3D</sup>
 
 ## Overview
-This shader can procedurally generate a shape using a combination of SDFs, masking, and distortion. The shader can sweep / dissolve the generated shape across it's UV to generate a slashing effect.
+This shader can procedurally generate a shape using a combination of SDFs, masking, and distortion. The shader can sweep / dissolve the generated shape across it's UV to generate a slashing effect. In addition to the shaping tools it also provides some colourizing options, most notable being chromatic aberration.
 
 ### Usage Summary
 1. Place the shader on a square surface like a quad MeshInstance or ColorRect and use polar coordinates.
@@ -91,7 +91,7 @@ int(bool) | Both | 🔎`shape/adjustments`
 
 ### Polarize Settings
 vec4 | Both | 🔎`shape/adjustments`
-> This value controls the polar distortion. `.xy` control the center position of the polarization. `.z` controls zoom and `.w` controls repetition.
+> This value controls the polar distortion. `.xy` controls the center position of the polarization. `.z` controls zoom and `.w` controls repetition.
 
 ### Polar Rot Deg
 float | Both | 🔎`shape/adjustments`
@@ -123,7 +123,7 @@ This table is the same across most driver uniforms. When assigned a driver tells
 | 7-10 | **prg Custom N** | Interpolates using CurveTexture set in `curves` section |
 
 ### Fisheye Origin Driver
-int | Both | 🔎`shape/adjustments`
+int(enum) | Both | 🔎`shape/adjustments`
 > This value controls the interpolation of `fisheye_origin` by assigning a driver.
 
 > <sup>See [Driver Table](#driver-table)</sup>
@@ -137,34 +137,67 @@ sampler2D( suggested: Black and White Image ) | Both | 🔎`shape/distortion`
 > This texture is used to calculate the distortion offset. It will be sampled twice, the red channel is sampled normally and the green channel is sampled with slight transformations.
 
 ### Distort Str
-float | Both | 🔎
+float | Both | 🔎`shape/distortion`
+> This value controls how much the shader image is distorted by `distort_texture`.
 
 ### Final Distort Str
-float | Both | 🔎
+float | Both | 🔎`shape/distortion`
+> This value controls how much the shader image is distorted by `distort_texture`. It is only used when a driver has been assigned. This value will be interpolated to from `distort_str`.
 
 ### Scroll Distortion
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/distortion`
+> This value scrolls `distort_texture`. The shader can interpolate between `.xy` and `.zw`.
 
 ### Scale Distortion
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/distortion`
+> This value scales `distort_texture`. The shader can interpolate between `.xy` and `.zw`.
 
 ### Polarize Distortion
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/distortion`
+> This value controls the polar transformation of `distort_texture`. It only works when `.w` is >= `1.0`. `.xy` controls the center position of the polarization. `.z` controls zoom and `.w` controls repetition.
 
 ### Distort Str Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/distortion`
+> This value controls the interpolation of `distort_str` and `final_distort_str` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Distort Scroll Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/distortion`
+> This value controls the interpolation of `scroll_distortion` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Distort Scale Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/distortion`
+> This value controls the interpolation of `scale_distortion` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Index Shift Distortion
-bool | Both | 🔎
+bool | Both | 🔎`shape/distortion`
+> This value tells the shader to slightly shift the sampling of `distort_texture` by using particle ID. It exists to help differentiate particle instances of the shader.
 
 ### Base Preset
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base`
+> This value selects the main shape used in the shader. The shapes are drawn using a point-based n-gon SDF.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **Custom** | Lets you define a custom shape using `custom_poly_base` |
+| 1 | **bsc Triangle** | A three pointed shape |
+| 2 | **plr Wedge** | A three pointed shape intended to be used with `polarize_uv` enabled |
+| 3 | **crt Trinity** | Another three pointed shape, but rotated for convenience |
+| 4 | **plr Rhombus** | A four pointed shape intended to be used with `polarize_uv` enabled |
+| 5 | **bsc Square** | A four pointed shape |
+| 6 | **plr Taper** | Another three pointed shape intended to be used with `polarize_uv` enabled |
+| 7 | **bsc Diamond** | Another four pointed shape |
+| 8 | **bsc Treble Star** | A three pointed star shape |
+| 9 | **bsc Jax Treble Star** | A three pointed star shape with a smaller inner radius |
+| 10 | **bsc Cross Star** | A four pointed star shape |
+| 11 | **bsc Jax Cross Star** | A four pointed star shape with a smaller inner radius |
+| 12 | **bsc Pentagram** | A five pointed star shape |
+| 13 | **bsc Jax Pentagram** | A five pointed star shape with a smaller inner radius |
 
 ### Custom Poly Base
 vec2[10] | Both | 🔎
