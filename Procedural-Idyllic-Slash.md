@@ -200,37 +200,60 @@ int(enum) | Both | 🔎`shape/base`
 | 13 | **bsc Jax Pentagram** | A five pointed star shape with a smaller inner radius |
 
 ### Custom Poly Base
-vec2[10] | Both | 🔎
+vec2[10] | Both | 🔎`shape/base`
+> This value lets you define a custom shape for the shader to use when `base_preset` is set to `<0>custom`. Or modify a shape preset when `tweak_with_custom` is enabled. It should remain exactly size 10. Custom shapes can use less points but point count should be controlled with `custom_poly_base_point_count`.
 
 ### Custom Poly Base Point Count
-int | Both | 🔎
+int | Both | 🔎`shape/base`
+> This value controls how many points in `custom_poly_base` are used to define a custom shape.
 
 ### Tweak With Custom
-bool | Both | 🔎
+bool | Both | 🔎`shape/base`
+> This value tells the shader to use the points in `custom_poly_base` to modify the current preset.
 
 ### Base Shape Size
-float | Both | 🔎
+float | Both | 🔎`shape/base`
+> This value uniformly controls the size of the base shape.
 
 ### Base Rot Deg
-float | Both | 🔎
+float | Both | 🔎`shape/base`
+> This value controls the rotation of the base shape.
 
 ### Base Position If
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/base`
+> This value controls the position of the base shape. The shader can interpolate between `.xy` and `.zw`.
 
 ### Base Scale If
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/base`
+> This value controls the scale of the base shape. The shader can interpolate between `.xy` and `.zw`.
 
 ### Base Pos Driver
-int | Both | 🔎
+int | Both | 🔎`shape/base`
+> This value controls the interpolation of `base_position_if` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Base Scale Driver
-int | Both | 🔎
+int | Both | 🔎`shape/base`
+> This value controls the interpolation of `base_scale_if` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Base Feather
-float | Both | 🔎
+float | Both | 🔎`shape/base_appearance`
+> This value controls how soft the base shape is. A negative value will "eat away" while a positive values adds to the visual mass.
 
 ### Feather Falloff
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_appearance`
+> This value controls how the shaping function used to calculate feathering.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **Hermite** | Hermite interpolation via `smoothstep()` |
+| 1 | **Pixiecubic** | [Double-Cubic Seat](http://www.flong.com/archive/texts/code/shapers_poly/) |
+| 2 | **Exponential** | [Exponential In/Out](http://www.flong.com/archive/texts/code/shapers_exp/) |
+| 3 | **Sigmoid<sup>2x</sup>** | [Double Exponential Sigmoid](http://www.flong.com/archive/texts/code/shapers_exp/) |
+| 4 | **Plateauhalo** | [Double-Odd-Polynomial Seat](http://www.flong.com/archive/texts/code/shapers_poly/) |
 
 ### Feather Falloff Control
 vec3 | Both | 🔎
