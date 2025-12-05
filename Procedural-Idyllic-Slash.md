@@ -68,7 +68,7 @@ float | Both | 🔎`animation`
 > This value controls the speed at which the shader animates when the `derive_progress` uniform is set to `<0>time`.
 
 ### Mesh Wide Mask
-sampler2D( suggested: Black and White Image ) | Both | 🔎`shape`
+sampler2D( suggested: Black & White Image ) | Both | 🔎`shape`
 > This value masks the image produced by the shader. It is not subject to distortions or adjustments.
 
 ### Apply Mwm
@@ -133,7 +133,7 @@ int(bool) | Both | 🔎`shape/distortion`
 > This value toggles the application of texture distortion to the shader image.
 
 ### Distort Texture
-sampler2D( suggested: Black and White Image ) | Both | 🔎`shape/distortion`
+sampler2D( suggested: Black & White Noise Texture ) | Both | 🔎`shape/distortion`
 > This texture is used to calculate the distortion offset. It will be sampled twice, the red channel is sampled normally and the green channel is sampled with slight transformations.
 
 ### Distort Str
@@ -228,13 +228,13 @@ vec4 | Both | 🔎`shape/base`
 > This value controls the scale of the base shape. The shader can interpolate between `.xy` and `.zw`.
 
 ### Base Pos Driver
-int | Both | 🔎`shape/base`
+int(enum) | Both | 🔎`shape/base`
 > This value controls the interpolation of `base_position_if` by assigning a driver.
 
 > <sup>See [Driver Table](#driver-table)</sup>
 
 ### Base Scale Driver
-int | Both | 🔎`shape/base`
+int(enum) | Both | 🔎`shape/base`
 > This value controls the interpolation of `base_scale_if` by assigning a driver.
 
 > <sup>See [Driver Table](#driver-table)</sup>
@@ -245,7 +245,7 @@ float | Both | 🔎`shape/base_appearance`
 
 ### Feather Falloff
 int(enum) | Both | 🔎`shape/base_appearance`
-> This value controls how the shaping function used to calculate feathering.
+> This value controls shaping function used to calculate feathering.
 
 | int | key | description |
 | --- | --- | --- |
@@ -256,61 +256,109 @@ int(enum) | Both | 🔎`shape/base_appearance`
 | 4 | **Plateauhalo** | [Double-Odd-Polynomial Seat](http://www.flong.com/archive/texts/code/shapers_poly/) |
 
 ### Feather Falloff Control
-vec3 | Both | 🔎
+vec3 | Both | 🔎`shape/base_appearance`
+> This value provides addition options for controlling the feathering calculation. Some values are unused depending on the shaping function selected.
 
 ### Base Energy
-vec2 | Both | 🔎
+vec2 | Both | 🔎`shape/base_appearance`
+> This value controls "energy" just think of it as opacity, idk why I called it that. The shader can interpolate between `.x` and `.y`.
 
 ### Base Energy Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_appearance`
+> This value controls the interpolation of `base_energy` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Base Mask
-sampler2D | Both | 🔎
+sampler2D( suggested: Black & White Noise Texture ) | Both | 🔎`shape/base_mask`
+> This value masks the shader image. Unlike `mesh_wide_mask` options are available to modify it further and it conforms most distortions and adjustments.
 
 ### Base Mask Control
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_mask`
+> This value controls how the mask is applied to the shader.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **Ignore** | "Static" application |
+| 1 | **Step** | Mask with step, hard edge |
+| 2 | **Smoothstep** | Mask with smoothstep, soft edge |
 
 ### Base Mask Pow
-vec2 | Both | 🔎
+vec2 | Both | 🔎`shape/base_mask`
+> This value is applied to `base_mask` with a `pow()` function. It controls contrast imo... but it's also like strength? The shader can interpolate between `.x` and `.y`.
 
 ### Base Mask Edge
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/base_mask`
+> This value is used to erode the shader image using the mask and the selected control method. The shader can interpolate between `.xy` and `.zw`. Only `.x` and `.z` are used when `base_mask_control` is set to `<1>step`.
 
 ### Base Mask Scroll
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/base_mask`
+> This value scrolls `base_mask`. The shader can interpolate between `.xy` and `.zw`.
 
 ### Base Mask Scale
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/base_mask`
+> This value scales `base_mask`. The shader can interpolate between `.xy` and `.zw`.
 
 ### Bm Pow Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_mask`
+> This value controls the interpolation of `base_mask_pow` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Bm Edge Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_mask`
+> This value controls the interpolation of `base_mask_edge` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Bm Scroll Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_mask`
+> This value controls the interpolation of `base_mask_scroll` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Bm Scale Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_mask`
+> This value controls the interpolation of `base_mask_scale` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Index Shift Mask
-bool | Both | 🔎
+bool | Both | 🔎`shape/base_mask`
+> This value tells the shader to slightly shift the sampling of `base_mask` by using particle ID. It exists to help differentiate particle instances of the shader.
 
 ### Bm Auto Grad
-int | Both | 🔎
+int(enum) | Both | 🔎`shape/base_mask_autograd`
+> This value applies a gradient to `base_mask`. The gradient is calculated using UV. This gradient gives it a "progression" I guess. Helpful in making certain parts of the mask erode first.
+
+#### Autograd Table
+| int | key | description |
+| --- | --- | --- |
+| 0 | **No** | Disables application |
+| 1 | **X** | Applies a gradient along UV.x |
+| 2 | **Y** | Applies a gradient along UV.y |
+| 3 | **Xin** | Inversely applies a gradient along UV.x |
+| 4 | **Yin** | Inversely applies a gradient along UV.y |
+| 5 | **XY** | Applies a gradient along UV.xy, Diagonally from top left |
+| 6 | **XYin** | Applies a gradient along UV.xy, Diagonally from bottom left |
+| 7 | **XinY** | Applies a gradient along UV.xy, Diagonally from top right |
+| 8 | **XinYin** | Applies a gradient along UV.xy, Diagonally from bottom right |
+| 9 | **Radial** | Applies a gradient radially outward |
+| 10 | **Radial Inverse** | Applies a gradient radially inward |
+| 11 | **Box** | Applies a gradient radially outward, but square |
+| 12 | **Box Inverse** | Applies a gradient radially inward, but square |
 
 ### Bmag Edge
-vec4 | Both | 🔎
+vec4 | Both | 🔎`shape/base_mask_autograd`
 
 ### Bmag Str
-vec2 | Both | 🔎
+vec2 | Both | 🔎`shape/base_mask_autograd`
 
 ### Bmag Str Driver
-int | Both | 🔎
+int | Both | 🔎`shape/base_mask_autograd`
 
 ### Bmag Edge Driver
-int | Both | 🔎
+int | Both | 🔎`shape/base_mask_autograd`
 
 ### Base Scale Anim
 int | Both | 🔎
