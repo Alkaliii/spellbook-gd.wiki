@@ -20,7 +20,7 @@ This shader can procedurally generate a shape using a combination of SDFs, maski
 > <sup>fig.2 | Custom Mesh for Slash Effect </sup>
 
 > [!NOTE]
-> Regarding usage method 2, the UV on the mesh needs to be properly prepared.
+> Regarding usage method 2, the UV on the mesh needs to be properly prepared for a "texture sweep".
 
 Method 1 is a bit simpler can be achieved entirely within Godot but the slash form will be restricted. Method 2 provides you more freedom regarding the shape of the slash and is more conventional for a stylized slash effect.
 
@@ -405,40 +405,49 @@ float | Both | 🔎`colorize`
 > This value controls alpha cutoff sorta. It's poorly implemented but can help if you want to remove transparent areas / harden the edge of the image.
 
 ### Shift Gradient
-vec2 | Both | 🔎
+vec2 | Both | 🔎`colorize/tweak_gradient`
+> This value shifts the sampling of `color_gradient` you'll probably have to use this or `sample_edge_pow` if it seems like the colour mapping isn't working. The shader can interpolate between `.x` and `.y`.
 
 ### Sample Edge Pow
-vec3 | Both | 🔎
+vec3 | Both | 🔎`colorize/tweak_gradient`
+> This value controls the edges of the colour map sample??? It lets you move and control how the colour mapping works with `.xy`. `.z` controls the power of the sample, so effectively it's tweaking the contrast.
 
 ### Shift Gradient Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`colorize/tweak_gradient`
+> This value controls the interpolation of `shift_gradient` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Gradient Bias
-int | Both | 🔎
+int(enum) | Both | 🔎`colorize/gradient_bias`
+> This value applies a gradient to the colour map sample to bias the sampling. This can enable a "progression" in the sample letting certain parts with similar values be colour mapped differently
+
+> <sup>See [Autograd Table](#autograd-table)</sup>
 
 ### Gbias Edge
-vec4 | Both | 🔎
+vec4 | Both | 🔎`colorize/gradient_bias`
+> This value controls the edge of the bias. Letting you "move" it per say. The shader can interpolate between `.xy` and `.zw`.
 
 ### Gbias Str
-vec2 | Both | 🔎
+vec2 | Both | 🔎`colorize/gradient_bias`
 
 ### Gbias Shift
-vec2 | Both | 🔎
+vec2 | Both | 🔎`colorize/gradient_bias`
 
 ### Gbias Rot
-vec2 | Both | 🔎
+vec2 | Both | 🔎`colorize/gradient_bias`
 
 ### Gb Edge Driver
-int | Both | 🔎
+int | Both | 🔎`colorize/gradient_bias`
 
 ### Gb Str Driver
-int | Both | 🔎
+int | Both | 🔎`colorize/gradient_bias`
 
 ### Gb Shift Driver
-int | Both | 🔎
+int | Both | 🔎`colorize/gradient_bias`
 
 ### Gb Rot Driver
-int | Both | 🔎
+int | Both | 🔎`colorize/gradient_bias`
 
 ### Apply Chroma
 int | Both | 🔎
