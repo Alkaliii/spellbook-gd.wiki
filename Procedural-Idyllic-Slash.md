@@ -40,6 +40,7 @@ bool | Spatial | 🔎`shader_parameters`
 bool | Spatial | 🔎`shader_parameters`
 > This vale controls the culling of the back face
 
+## Animation Uniforms
 ### Progress
 float | Both | 🔎`animation`
 > This value manually controls of the animation state of the shader and any configured drivers. It only works when `derive_progress` is set to `<1>progress`.
@@ -74,6 +75,7 @@ sampler2D( suggested: CurveTexture ) | Both | 🔎`animation`
 float | Both | 🔎`animation`
 > This value controls the speed at which the shader animates when the `derive_progress` uniform is set to `<0>time`.
 
+## Shape Uniforms
 ### Mesh Wide Mask
 sampler2D( suggested: Black & White Image ) | Both | 🔎`shape`
 > This value masks the image produced by the shader. It is not subject to distortions or adjustments.
@@ -395,6 +397,7 @@ int(enum) | Both | 🔎shape/followthrough`
 
 > <sup>See [Driver Table](#driver-table)</sup>
 
+## Colorize Uniforms
 ### Color Gradient
 sampler2D ( suggested: GradientTexture1D ) | Both | 🔎`colorize`
 > This value is used for colour mapping. The texture is sampled with the shader image value and used to assign a colour to that part of the image.
@@ -523,6 +526,7 @@ float | Spatial | 🔎`colorize/proximity_fade`
 float | Spatial | 🔎`colorize/proximity_fade`
 > This value controls the offset of proximity fade. This matters more for the `<2>sophisticated` application, but I think it influences `<1>normal` also.
 
+## Vertex Uniforms
 ### Billboard
 int(enum) | Spatial | 🔎`vertex`
 > This value controls the shader billboard behaviour.
@@ -536,60 +540,84 @@ int(enum) | Spatial | 🔎`vertex`
 
 ### Camera Offset
 float | Spatial | 🔎`vertex`
+> This value controls the camera offset. Change it to move the mesh towards or away from the camera.
 
 ### Rescale Vertex
 vec2 | Canvas Item | 🔎`vertex`
+> This value resizes the canvas item.
 
 ### Mesh Offset
-vec3/vec2 | Both | 🔎
+vec3/vec2 | Both | 🔎`vertex`
+> This value offsets the position of what the shader is applied to.
 
 ### Final Mesh Offset
-vec3/vec2 | Both | 🔎
+vec3/vec2 | Both | 🔎`vertex`
+> This value offsets the position of what the shader is applied to. It is only used when a driver has been assigned. This value will be interpolated to from `Mesh Offset`.
 
 ### Mesh Offset Driver
-int | Both | 🔎
+int(enum) | Both | 🔎`vertex`
+> This value controls the interpolation of `Mesh Offset` and `Final Mesh Offset` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Index Rand Mesh Rot
-vec3/float | Both | 🔎
+vec3/float | Both | 🔎`vertex`
+> This value tells the shader the maximum amount to randomly rotate what the shader is applied to using particle ID.
 
 ### Maintain Irm Domain
-bool | Both | 🔎
+bool | Both | 🔎`vertex`
+> This value does math stuff regarding the random rotation. It's not too important and I suck at explaining what it does.
 
 ### Mesh Rotation
-vec3/float | Both | 🔎
+vec3/float | Both | 🔎`vertex`
+> This value rotates what the shader is applied to in degrees.
 
 ### Animate Mesh Rotation
-vec3/float | Both | 🔎
+vec3/float | Both | 🔎`vertex`
+> This value controls the velocity? at which the shader rotates what is has been applied to via `animate_mesh_rot_with`.
 
 ### Animate Mesh Rot With
-int | Both | 🔎
+int(enum) | Both | 🔎`vertex`
+> This value controls what is "running" `animate_mesh_rotation`.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **Nothing** | Rotation isn't animated |
+| 1 | **Time** | Rotation is animated with `TIME` |
+| 2 | **Progress** | Rotation is animated with `progress` |
 
 ### Vertex Displacement Mask
-sampler2D | Spatial | 🔎
+sampler2D ( suggested: Black & White Image ) | Spatial | 🔎`vertex`
+> This texture is used to displace the vertices of the mesh.
 
 ### Vertex Displacement Str
-vec3 | Spatial | 🔎
+vec3 | Spatial | 🔎`vertex`
+> This value controls how much each vertex is displaced on each axis relative to the mask.
 
 ### Final Vertex Displacement Str
-vec3 | Spatial | 🔎
+vec3 | Spatial | 🔎`vertex`
+> This value controls how much each vertex is displaced on each axis relative to the mask. It is only used when a driver has been assigned. This value will be interpolated to from `vertex_displacement_str`.
 
 ### Vert Disp Driver
-int | Spatial | 🔎
+int(enum) | Spatial | 🔎`vertex`
+> This value controls the interpolation of `vertex_displacement_str` and `final_vertex_displacement_str` by assigning a driver.
+
+> <sup>See [Driver Table](#driver-table)</sup>
 
 ### Cull Backface
-bool | Canvas Item | 🔎
+bool | Canvas Item | 🔎`vertex/perspective`
 
 ### Fov
-float | Canvas Item | 🔎
+float | Canvas Item | 🔎`vertex/perspective`
 
 ### Rot Y Deg
-float | Canvas Item | 🔎
+float | Canvas Item | 🔎`vertex/perspective`
 
 ### Rot X Deg
-float | Canvas Item | 🔎
+float | Canvas Item | 🔎`vertex/perspective`
 
 ### Inset
-float | Canvas Item | 🔎
+float | Canvas Item | 🔎`vertex/perspective`
 
 ### Custom A
 sampler2D | Both | 🔎
