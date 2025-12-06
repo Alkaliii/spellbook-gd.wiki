@@ -40,7 +40,7 @@ bool | Spatial | 🔎`shader_parameters`
 bool | Spatial | 🔎`shader_parameters`
 > This vale controls the culling of the back face.
 
-## 🔖Animation Uniforms
+## 🟦Animation Uniforms
 ### Progress
 float | Both | 🔎`animation`
 > This value manually controls of the animation state of the shader and any configured drivers. It only works when `derive_progress` is set to `<1>progress`.
@@ -75,7 +75,7 @@ sampler2D( suggested: CurveTexture ) | Both | 🔎`animation`
 float | Both | 🔎`animation`
 > This value controls the speed at which the shader animates when the `derive_progress` uniform is set to `<0>time`.
 
-## 🔖Shape Uniforms
+## 🟦Shape Uniforms
 ### Mesh Wide Mask
 sampler2D( suggested: Black & White Image ) | Both | 🔎`shape`
 > This value masks the image produced by the shader. It is not subject to distortions or adjustments.
@@ -397,7 +397,7 @@ int(enum) | Both | 🔎shape/followthrough`
 
 > <sup>See [Driver Table](#driver-table)</sup>
 
-## 🔖Colorize Uniforms
+## 🟦Colorize Uniforms
 ### Color Gradient
 sampler2D ( suggested: GradientTexture1D ) | Both | 🔎`colorize`
 > This value is used for colour mapping. The texture is sampled with the shader image value and used to assign a colour to that part of the image.
@@ -526,7 +526,7 @@ float | Spatial | 🔎`colorize/proximity_fade`
 float | Spatial | 🔎`colorize/proximity_fade`
 > This value controls the offset of proximity fade. This matters more for the `<2>sophisticated` application, but I think it influences `<1>normal` also.
 
-## 🔖Vertex Uniforms
+## 🟦Vertex Uniforms
 ### Billboard
 int(enum) | Spatial | 🔎`vertex`
 > This value controls the shader billboard behaviour.
@@ -624,7 +624,7 @@ float | Canvas Item | 🔎`vertex/perspective`
 float | Canvas Item | 🔎`vertex/perspective`
 > I don't really know what this does. This implementation isn't mine.
 
-## 🔖Curve Uniforms
+## 🟦Curve Uniforms
 ### Custom A
 sampler2D( suggested: CurveTexture ) | Both | 🔎`curves`
 > The texture in this uniform is used for interpolation when assigned as a driver for another value. Only the red channel is used.
@@ -641,7 +641,7 @@ sampler2D( suggested: CurveTexture ) | Both | 🔎`curves`
 sampler2D( suggested: CurveTexture ) | Both | 🔎`curves`
 > The texture in this uniform is used for interpolation when assigned as a driver for another value. Only the red channel is used.
 
-## 🔖Random Uniforms
+## 🟦Random Uniforms
 ### Randomness
 int(enum) | Both | 🔎'random'
 > This value controls how the shader produces random values.
@@ -659,7 +659,7 @@ int | Both | 🔎'random'
 int | Both | 🔎'random'
 > This value offsets the randomness using particle ID.
 
-## 🔖Debug Uniforms
+## 🟦Debug Uniforms
 ### Disable Mask
 bool | Both | 🔎'debug'
 
