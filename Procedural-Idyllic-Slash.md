@@ -1,6 +1,6 @@
 <img width="640" height="144" alt="repo_header3" src="https://github.com/user-attachments/assets/647b4366-d095-4474-b8c1-7989568eace4" />
 
-# Procedural Idyllic Slash 
+# 🌌Procedural Idyllic Slash 
 - [x] Spatial
 - [x] Canvas Item
 
