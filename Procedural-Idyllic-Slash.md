@@ -25,7 +25,7 @@ This shader can procedurally generate a shape using a combination of SDFs, maski
 Method 1 is a bit simpler can be achieved entirely within Godot but the slash form will be restricted. Method 2 provides you more freedom regarding the shape of the slash and is more conventional for a stylized slash effect.
 
 ## Uniforms
-See sidebar for an index of all Uniforms belonging to this shader.
+See sidebar for an index of all Uniforms belonging to this shader. There is around 118 of them between both variants of the shader. Good Luck.
 
 ## Uniform Descriptions
 ### Texture Size
