@@ -505,8 +505,34 @@ float | Both | 🔎`colorize/chromatic_aberration`
 vec4 | Both | 🔎`colorize/chromatic_aberration`
 > This value lets you individually tweak each channel of the chroma effect. It's shoddy at best crodie.
 
+### Enable Proximity Fade
+int(enum) | Spatial | 🔎`colorize/proximity_fade`
+> This value toggles the application of proximity fade.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **No** | Disable proximity fade |
+| 1 | **Normal** | Uniformly applies proximity fade |
+| 2 | **Sophisticated** | Applies proximity fade non-uniformly using the shader image as a "height map" |
+
+### Proximity Fade Distance
+float | Spatial | 🔎`colorize/proximity_fade`
+> This value controls the distance at which proximity fade will occur.
+
+### Proximity Fade Offset
+float | Spatial | 🔎`colorize/proximity_fade`
+> This value controls the offset of proximity fade. This matters more for the `<2>sophisticated` application, but I think it influences `<1>normal` also.
+
 ### Billboard
 int(enum) | Spatial | 🔎`vertex`
+> This value controls the shader billboard behaviour.
+
+| int | key | description |
+| --- | --- | --- |
+| 0 | **No** | Disables billboarding |
+| 1 | **Yes** | Enables billboarding |
+| 2 | **Y** | Enables billboarding on the global Y axis |
+| 3 | **Local Y** | Enables billboarding the local Y axis of the mesh |
 
 ### Camera Offset
 float | Spatial | 🔎`vertex`
