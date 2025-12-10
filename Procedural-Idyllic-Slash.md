@@ -38,7 +38,7 @@ bool | Spatial | 🔎`shader_parameters`
 
 ### Back Cull
 bool | Spatial | 🔎`shader_parameters`
-> This vale controls the culling of the back face.
+> This value controls the culling of the back face.
 
 ## 🟦Animation Uniforms
 ### Progress
@@ -78,7 +78,7 @@ float | Both | 🔎`animation`
 ## 🟦Shape Uniforms
 ### Mesh Wide Mask
 sampler2D( suggested: Black & White Image ) | Both | 🔎`shape`
-> This value masks the image produced by the shader. It is not subject to distortions or adjustments.
+> This value masks the image produced by the shader. It is subject to minimal distortions and adjustments.
 
 ### Apply Mwm
 int(enum) | Both | 🔎`shape`
@@ -119,7 +119,7 @@ int(enum) | Both | 🔎`shape/adjustments`
 > This value controls the interpolation of `fisheye_uv` by assigning a driver.
 
 #### Driver Table
-This table is the same across most driver uniforms. When assigned a driver tells the shader to interpolate a value.
+This table is the same across most driver uniforms. When assigned a driver tells the shader to interpolate a value according to the driver spec.
 | int | key | description |
 | --- | --- | --- |
 | 0 | **None** | Does not interpolate |
@@ -129,7 +129,7 @@ This table is the same across most driver uniforms. When assigned a driver tells
 | 4 | **prg Ease Out** | Interpolates with `progress`, Cubic Ease Out |
 | 5 | **prg Ease In Out** | Interpolates with `progress`, Cubic Ease In Out |
 | 6 | **prg Ease Out In** | Interpolates with `progress`, Cubic Ease Out In |
-| 7-10 | **prg Custom N** | Interpolates using CurveTexture set in `curves` section |
+| 7-10 | **prg Custom N** | Interpolates with `progress` interpolated by a CurveTexture set in the `curves` section |
 
 ### Fisheye Origin Driver
 int(enum) | Both | 🔎`shape/adjustments`
